@@ -11,70 +11,94 @@
   --primary:#6542B5;
   --light:#9878DF;
   --bg:#100B20;
-  --card:#211735;
   --white:#FFFFFF;
   --muted:#BDB1D2;
 }
+
 *{box-sizing:border-box}
+
 body{
   margin:0;
   min-height:100vh;
   font-family:Arial,sans-serif;
   color:var(--white);
-  background:var(--bg);
+  background:
+    radial-gradient(circle at top,#39245d,#100B20 65%);
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:20px;
+  padding:18px;
 }
+
 .app{
   width:100%;
-  max-width:430px;
-  min-height:620px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
+  max-width:460px;
+  overflow:hidden;
   text-align:center;
-  padding:28px 22px;
   border:1px solid #ffffff25;
   border-radius:28px;
   background:linear-gradient(145deg,#291b42,#171027);
   box-shadow:0 20px 60px #0008;
+  padding-bottom:25px;
 }
+
+.college-photo{
+  width:100%;
+  height:210px;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+  background:#302044;
+}
+
+.content{
+  padding:0 23px;
+}
+
 .logo{
-  width:100px;
-  height:100px;
+  width:94px;
+  height:94px;
   object-fit:contain;
   border-radius:22px;
   background:white;
-  padding:8px;
-  margin:0 auto 22px;
+  padding:7px;
+  margin:-47px auto 18px;
+  position:relative;
+  border:4px solid #291b42;
+  box-shadow:0 8px 25px #0006;
+  display:block;
 }
+
 h1{
   font-size:25px;
   letter-spacing:1.5px;
   margin:0 0 8px;
 }
+
 .tagline{
   color:var(--light);
   font-size:12px;
   letter-spacing:3px;
 }
+
 .description{
   color:var(--muted);
   line-height:1.7;
   font-size:14px;
-  margin:25px 0;
+  margin:23px 0;
 }
+
 .question{
   font-size:17px;
   line-height:1.5;
   margin-bottom:20px;
 }
+
 .buttons{
   display:flex;
   gap:12px;
 }
+
 button{
   flex:1;
   padding:16px;
@@ -84,16 +108,20 @@ button{
   font-weight:bold;
   cursor:pointer;
 }
+
 .yes{
   color:white;
   background:linear-gradient(135deg,#6542B5,#9878DF);
 }
+
 .no{
   color:white;
   background:#ffffff15;
   border:1px solid #ffffff30;
 }
+
 button:active{transform:scale(.97)}
+
 #result{
   display:none;
   margin-top:20px;
@@ -103,10 +131,16 @@ button:active{transform:scale(.97)}
   color:var(--muted);
   line-height:1.6;
 }
+
 .footer{
-  margin-top:35px;
+  margin-top:30px;
   font-size:11px;
   color:#9385ac;
+}
+
+@media(max-width:360px){
+  .college-photo{height:175px}
+  h1{font-size:22px}
 }
 </style>
 </head>
@@ -115,44 +149,59 @@ button:active{transform:scale(.97)}
 
 <main class="app">
 
-  <img src="college-logo.jpg" class="logo" alt="College Logo">
+  <img
+    src="college-building.jpg"
+    class="college-photo"
+    alt="Chandona School and College Building"
+  >
 
-  <h1>CHANDONA CONNECT</h1>
-  <div class="tagline">CONNECT • CHAT • SHARE</div>
+  <div class="content">
 
-  <p class="description">
-    A Community for Chandona School & College.
-    Connect, communicate and share your thoughts.
-  </p>
+    <img
+      src="college-logo.jpg"
+      class="logo"
+      alt="College Logo"
+    >
 
-  <div class="question">
-    Are you a student of Chandona School & College?
+    <h1>CHANDONA CONNECT</h1>
+    <div class="tagline">CONNECT • CHAT • SHARE</div>
+
+    <p class="description">
+      A Community for Chandona School & College.
+      Connect, communicate and share your thoughts.
+    </p>
+
+    <div class="question">
+      Are you a student of Chandona School & College?
+    </div>
+
+    <div class="buttons">
+      <button class="yes" onclick="enterApp()">YES</button>
+      <button class="no" onclick="denyApp()">NO</button>
+    </div>
+
+    <div id="result"></div>
+
+    <div class="footer">
+      CHANDONA CONNECT · STUDENT COMMUNITY
+    </div>
+
   </div>
-
-  <div class="buttons">
-    <button class="yes" onclick="enterApp()">YES</button>
-    <button class="no" onclick="denyApp()">NO</button>
-  </div>
-
-  <div id="result"></div>
-
-  <div class="footer">
-    CHANDONA CONNECT · STUDENT COMMUNITY
-  </div>
-
 </main>
 
 <script>
 function enterApp(){
   const result=document.getElementById("result");
   result.style.display="block";
-  result.textContent="Welcome! Your community experience will begin soon.";
+  result.textContent=
+    "Welcome! Your community experience will begin soon.";
 }
 
 function denyApp(){
   const result=document.getElementById("result");
   result.style.display="block";
-  result.textContent="Access is available only to students of Chandona School & College.";
+  result.textContent=
+    "Access is available only to students of Chandona School & College.";
 }
 </script>
 
