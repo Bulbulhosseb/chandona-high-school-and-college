@@ -1,209 +1,123 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#100B20">
+<meta name="theme-color" content="#100b20">
 <title>CHANDONA CONNECT</title>
-
 <style>
 :root{
-  --primary:#6542B5;
-  --light:#9878DF;
-  --bg:#100B20;
-  --white:#FFFFFF;
-  --muted:#BDB1D2;
+  --purple:#8c6be8;
+  --purple-light:#c5b4ff;
+  --white:#fff;
+  --muted:rgba(255,255,255,.78);
 }
-
 *{box-sizing:border-box}
-
+html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
 body{
-  margin:0;
-  min-height:100vh;
-  font-family:Arial,sans-serif;
+  min-height:100svh;
   color:var(--white);
+  overflow-x:hidden;
+  background:#100b20;
+}
+.scene{
+  position:fixed;inset:0;z-index:-2;
   background:
-    radial-gradient(circle at top,#39245d,#100B20 65%);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
+    linear-gradient(180deg,rgba(12,8,28,.36) 0%,rgba(19,10,42,.58) 42%,rgba(12,8,28,.96) 100%),
+    linear-gradient(110deg,rgba(76,43,142,.58),rgba(17,11,34,.28)),
+    url("college-building.jpg") center center/cover no-repeat;
+  transform:scale(1.015);
 }
-
-.app{
-  width:100%;
-  max-width:460px;
-  overflow:hidden;
-  text-align:center;
-  border:1px solid #ffffff25;
-  border-radius:28px;
-  background:linear-gradient(145deg,#291b42,#171027);
-  box-shadow:0 20px 60px #0008;
-  padding-bottom:25px;
+.scene:after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 22%,rgba(171,137,255,.18),transparent 55%);
 }
-
-.college-photo{
-  width:100%;
-  height:210px;
-  display:block;
-  object-fit:cover;
-  object-position:center;
-  background:#302044;
+.page{
+  min-height:100svh;display:flex;align-items:center;justify-content:center;
+  padding:30px 18px calc(26px + env(safe-area-inset-bottom));
 }
-
-.content{
-  padding:0 23px;
+.panel{
+  width:min(100%,430px);text-align:center;
+  padding:28px 23px 25px;
+  border:1px solid rgba(255,255,255,.19);
+  border-radius:30px;
+  background:linear-gradient(145deg,rgba(35,24,65,.62),rgba(18,13,37,.76));
+  box-shadow:0 24px 80px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px);
 }
-
-.logo{
-  width:94px;
-  height:94px;
-  object-fit:contain;
-  border-radius:22px;
-  background:white;
-  padding:7px;
-  margin:-47px auto 18px;
-  position:relative;
-  border:4px solid #291b42;
-  box-shadow:0 8px 25px #0006;
-  display:block;
+.logo-wrap{
+  width:104px;height:104px;margin:0 auto 17px;border-radius:26px;
+  display:grid;place-items:center;overflow:hidden;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 10px 35px rgba(0,0,0,.24);
 }
-
-h1{
-  font-size:25px;
-  letter-spacing:1.5px;
-  margin:0 0 8px;
-}
-
-.tagline{
-  color:var(--light);
-  font-size:12px;
-  letter-spacing:3px;
-}
-
-.description{
-  color:var(--muted);
-  line-height:1.7;
-  font-size:14px;
-  margin:23px 0;
-}
-
+.logo{width:100%;height:100%;object-fit:contain;padding:7px}
+h1{font-size:clamp(25px,7vw,34px);letter-spacing:1.5px;margin:0;font-weight:850}
+.tagline{font-size:12px;letter-spacing:3px;color:var(--purple-light);font-weight:700;margin:9px 0 23px}
+.intro{font-size:15px;line-height:1.8;color:var(--muted);margin:0 auto 22px;max-width:330px}
 .question{
-  font-size:17px;
-  line-height:1.5;
-  margin-bottom:20px;
+  padding:16px 15px;margin:0 0 17px;border-radius:18px;
+  background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.12);
+  font-size:15px;line-height:1.7;
 }
-
-.buttons{
-  display:flex;
-  gap:12px;
-}
-
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 button{
-  flex:1;
-  padding:16px;
-  border:0;
-  border-radius:14px;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
+  border:1px solid rgba(255,255,255,.28);border-radius:15px;padding:14px 12px;
+  color:white;font-size:16px;font-weight:750;cursor:pointer;
+  background:rgba(255,255,255,.11);backdrop-filter:blur(8px);
+  transition:transform .18s ease,filter .18s ease,background .18s ease;
 }
-
-.yes{
-  color:white;
-  background:linear-gradient(135deg,#6542B5,#9878DF);
-}
-
-.no{
-  color:white;
-  background:#ffffff15;
-  border:1px solid #ffffff30;
-}
-
 button:active{transform:scale(.97)}
-
-#result{
-  display:none;
-  margin-top:20px;
-  padding:15px;
-  background:#ffffff12;
-  border-radius:14px;
-  color:var(--muted);
-  line-height:1.6;
+button.yes{background:linear-gradient(135deg,#9a78f2,#6845bd);border-color:rgba(211,194,255,.55);box-shadow:0 9px 25px rgba(111,75,196,.35)}
+button.no{background:rgba(255,255,255,.09)}
+button:hover{filter:brightness(1.12)}
+.message{
+  display:none;margin-top:18px;padding:15px;border-radius:16px;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);
+  color:#fff;line-height:1.75;font-size:14px;
 }
-
-.footer{
-  margin-top:30px;
-  font-size:11px;
-  color:#9385ac;
-}
-
-@media(max-width:360px){
-  .college-photo{height:175px}
-  h1{font-size:22px}
+.message.show{display:block;animation:appear .25s ease}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.footer{margin-top:22px;color:rgba(255,255,255,.52);font-size:11px;letter-spacing:.5px}
+@media(max-height:700px){
+  .page{padding-top:18px;padding-bottom:18px}
+  .panel{padding:20px}
+  .logo-wrap{width:82px;height:82px;margin-bottom:12px}
+  .tagline{margin:6px 0 14px}
+  .intro{margin-bottom:15px}
 }
 </style>
 </head>
-
 <body>
-
-<main class="app">
-
-  <img
-    src="college-building.jpg"
-    class="college-photo"
-    alt="Chandona School and College Building"
-  >
-
-  <div class="content">
-
-    <img
-      src="college-logo.jpg"
-      class="logo"
-      alt="College Logo"
-    >
-
+<div class="scene" aria-hidden="true"></div>
+<main class="page">
+  <section class="panel">
+    <div class="logo-wrap">
+      <img class="logo" src="college-logo.jpg" alt="Chandona School & College Logo">
+    </div>
     <h1>CHANDONA CONNECT</h1>
     <div class="tagline">CONNECT • CHAT • SHARE</div>
-
-    <p class="description">
-      A Community for Chandona School & College.
-      Connect, communicate and share your thoughts.
-    </p>
-
-    <div class="question">
-      Are you a student of Chandona School & College?
+    <p class="intro">চন্দনা স্কুল অ্যান্ড কলেজের শিক্ষার্থীদের জন্য একটি কমিউনিটি স্পেস। এখানে যুক্ত হও, ভাবনা প্রকাশ করো এবং সম্মানজনকভাবে সবার সঙ্গে যোগাযোগ রাখো।</p>
+    <div class="question">তুমি কি চন্দনা স্কুল অ্যান্ড কলেজের শিক্ষার্থী?</div>
+    <div class="actions">
+      <button class="yes" type="button" onclick="choose('yes')">হ্যাঁ, আমি শিক্ষার্থী</button>
+      <button class="no" type="button" onclick="choose('no')">না</button>
     </div>
-
-    <div class="buttons">
-      <button class="yes" onclick="enterApp()">YES</button>
-      <button class="no" onclick="denyApp()">NO</button>
-    </div>
-
-    <div id="result"></div>
-
-    <div class="footer">
-      CHANDONA CONNECT · STUDENT COMMUNITY
-    </div>
-
-  </div>
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+    <div class="footer">A STUDENT COMMUNITY EXPERIENCE</div>
+  </section>
 </main>
-
 <script>
-function enterApp(){
-  const result=document.getElementById("result");
-  result.style.display="block";
-  result.textContent=
-    "Welcome! Your community experience will begin soon.";
-}
-
-function denyApp(){
-  const result=document.getElementById("result");
-  result.style.display="block";
-  result.textContent=
-    "Access is available only to students of Chandona School & College.";
+function choose(answer){
+  const box=document.getElementById('message');
+  box.classList.add('show');
+  if(answer==='yes'){
+    box.textContent='স্বাগতম! CHANDONA CONNECT-এ তোমাকে স্বাগতম। কমিউনিটি অভিজ্ঞতা খুব শিগগিরই শুরু হবে।';
+  }else{
+    box.textContent='দুঃখিত! CHANDONA CONNECT শুধুমাত্র চন্দনা স্কুল অ্যান্ড কলেজের শিক্ষার্থীদের জন্য।';
+  }
 }
 </script>
-
 </body>
 </html>
